@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroMarket CRUD</title>
+
+    <link rel="stylesheet" href="/styles.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+        <h1>🌱 AgroMarket CRUD</h1>
+        <p>Gestión Inteligente de Productos Agrícolas</p>
+    </header>
+
+    <main>
+
+        <!-- ESTADÍSTICAS -->
+        <section class="estadisticas">
+            <div class="card-estadistica">
+                <h3>Total Productos</h3>
+                <span id="totalProductos">0</span>
+            </div>
+
+            <div class="card-estadistica">
+                <h3>Valor Inventario</h3>
+                <span id="valorInventario">$0</span>
+            </div>
+        </section>
+
+        <!-- FORMULARIO -->
+        <section class="formulario">
+
+            <h2>Registrar Producto</h2>
+
+            <form id="productoForm">
+
+                <input type="hidden" id="productoId">
+
+                <div class="grupo">
+                    <label>Nombre</label>
+                    <input type="text" id="nombre" required>
+                </div>
+
+                <div class="grupo">
+                    <label>Categoría</label>
+                    <select id="categoria">
+                        <option>Café</option>
+                        <option>Cacao</option>
+                        <option>Frutas</option>
+                        <option>Verduras</option>
+                        <option>Granos</option>
+                    </select>
+                </div>
+
+                <div class="grupo">
+                    <label>Precio</label>
+                    <input type="number" id="precio" required>
+                </div>
+
+                <div class="grupo">
+                    <label>Cantidad</label>
+                    <input type="number" id="cantidad" required>
+                </div>
+
+                <div class="grupo">
+                    <label>Unidad</label>
+                    <select id="unidad">
+                        <option>Kg</option>
+                        <option>Bulto</option>
+                        <option>Tonelada</option>
+                    </select>
+                </div>
+
+                <div class="grupo">
+                    <label>Fecha de Cosecha</label>
+                    <input type="date" id="fecha">
+                </div>
+
+                <div class="grupo">
+                    <label>Descripción</label>
+                    <textarea id="descripcion"></textarea>
+                </div>
+
+                <button type="submit" id="btnGuardar">
+                    Guardar Producto
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- BUSCADOR -->
+        <section class="buscador">
+            <input type="text" id="buscar" placeholder="🔍 Buscar producto...">
+        </section>
+
+        <!-- TABLA -->
+        <section class="tabla-container">
+
+            <h2>Inventario Agrícola</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Categoría</th>
+                        <th>Precio</th>
+                        <th>Cantidad</th>
+                        <th>Unidad</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tablaProductos"></tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+    <script src="/app.js"></script>
+
+</body>
+
+</html>
